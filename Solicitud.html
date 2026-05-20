@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerente de Compras - Grupo Calleja</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eafaf1',
+                            100: '#cff5dd',
+                            200: '#a3ebb9',
+                            300: '#6ede91',
+                            400: '#3bcb68',
+                            500: '#009a44', // Súper Selectos Vivid Green
+                            600: '#00873a',
+                            700: '#006f30', // Deep Brand Green
+                            800: '#005826',
+                            900: '#003f1b', // Forest Green
+                            950: '#002711',
+                        },
+                        accent: {
+                            50: '#fffbea',
+                            100: '#fff4c2',
+                            200: '#ffe785',
+                            300: '#ffd647',
+                            400: '#ffc71a',
+                            500: '#f2a900', // Súper Selectos Golden Yellow
+                            600: '#cc8a00',
+                            700: '#996500',
+                            800: '#664100',
+                            900: '#331f00',
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #009a44, #f2a900);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #003f1b 0%, #002711 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(242, 169, 0, 0.15) 0%, rgba(0, 0, 0, 0) 50%);
+            animation: pulse-slow 8s infinite alternate;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        .stagger-1 {
+            animation-delay: 0.1s;
+            opacity: 0;
+        }
+
+        .stagger-2 {
+            animation-delay: 0.2s;
+            opacity: 0;
+        }
+
+        .stagger-3 {
+            animation-delay: 0.3s;
+            opacity: 0;
+        }
+
+        .stagger-4 {
+            animation-delay: 0.4s;
+            opacity: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-500 selection:text-white">
+
+    <!-- Navbar -->
+    <nav class="glass-panel sticky top-0 z-50 shadow-sm transition-all duration-300">
+        <div class="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24">
+            <div class="flex justify-between h-20 items-center">
+                <div class="flex items-center gap-4 group cursor-pointer">
+                    <img src="logo_grupo_calleja.png" alt="Grupo Calleja"
+                        class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <div class="h-8 w-[1px] bg-slate-200 hidden sm:block"></div>
+                    <div>
+                        <h1
+                            class="font-heading font-bold text-lg text-brand-600 tracking-tight leading-none hidden sm:block">
+                            Súper Selectos</h1>
+                        <p class="text-[10px] text-slate-500 font-bold tracking-wider uppercase hidden sm:block mt-1">
+                            Reclutamiento y Selección</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex gap-6 text-sm font-medium text-slate-600">
+                    <a href="#descripcion" class="hover:text-brand-600 transition-colors">Descripción</a>
+                    <a href="#perfil" class="hover:text-brand-600 transition-colors">Perfil Ideal</a>
+                    <a href="#postulacion" class="hover:text-brand-600 transition-colors">Postulación</a>
+                </div>
+                <div>
+                    <button onclick="openApplicationModal()"
+                        class="hidden md:inline-flex bg-slate-900 hover:bg-slate-800 text-white font-medium px-6 py-2.5 rounded-full shadow-md transition-colors items-center gap-2">
+                        Aplicar Ahora <i class="fas fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg text-white py-20 lg:py-24 relative overflow-hidden">
+        <div class="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+                <!-- Left text column -->
+                <div class="lg:col-span-7 animate-fade-in-up">
+                    <div
+                        class="inline-flex items-center gap-3 mb-6 px-4 py-2 rounded-full bg-white/10 border border-white/20 backdrop-blur-md text-brand-100 text-sm font-medium">
+                        <span class="flex items-center gap-2"><i class="fas fa-briefcase text-accent-400"></i> Dirección
+                            de Abastecimiento y Logística</span>
+                    </div>
+                    <h1 class="font-heading text-5xl md:text-7xl font-bold mb-6 leading-tight">
+                        Gerente de <span
+                            class="text-transparent bg-clip-text bg-gradient-to-r from-accent-400 to-accent-200">Compras</span>
+                    </h1>
+                    <p class="text-lg md:text-xl text-brand-100/80 mb-8 max-w-2xl font-light leading-relaxed">
+                        Únete a Grupo Calleja y lidera la estrategia de abastecimiento de Súper Selectos, garantizando
+                        la optimización y el cumplimiento en un entorno dinámico y retador.
+                    </p>
+
+                    <div class="flex flex-wrap gap-4 text-sm md:text-base font-medium mb-10">
+                        <div class="flex items-center gap-2 bg-white/5 rounded-lg px-4 py-3 border border-white/10">
+                            <div
+                                class="w-8 h-8 rounded-full bg-accent-500/20 flex items-center justify-center text-accent-300">
+                                <i class="fas fa-map-marker-alt"></i></div>
+                            <span>Oficinas Centrales, San Salvador</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/5 rounded-lg px-4 py-3 border border-white/10">
+                            <div
+                                class="w-8 h-8 rounded-full bg-accent-500/20 flex items-center justify-center text-accent-300">
+                                <i class="fas fa-clock"></i></div>
+                            <span>Tiempo completo — L-V</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/5 rounded-lg px-4 py-3 border border-white/10">
+                            <div
+                                class="w-8 h-8 rounded-full bg-accent-500/20 flex items-center justify-center text-accent-300">
+                                <i class="fas fa-hashtag"></i></div>
+                            <span>Código: GC-RH-2026-007</span>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button onclick="openApplicationModal()"
+                            class="bg-accent-500 hover:bg-accent-400 text-brand-950 font-bold px-8 py-4 rounded-xl shadow-lg shadow-accent-500/20 transition-all duration-300 transform hover:-translate-y-1 flex items-center gap-2">
+                            Postularse Ahora <i class="fas fa-paper-plane"></i>
+                        </button>
+                        <a href="#descripcion"
+                            class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-8 py-4 rounded-xl transition-all duration-300 flex items-center gap-2 backdrop-blur-sm">
+                            Ver Detalles <i class="fas fa-chevron-down"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right logo column -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end animate-fade-in-up stagger-2">
+                    <div class="relative group">
+                        <!-- Neon brand ambient blur -->
+                        <div
+                            class="absolute -inset-2 rounded-3xl bg-gradient-to-r from-accent-500 to-brand-500 blur-2xl opacity-40 group-hover:opacity-60 transition duration-1000 group-hover:duration-200">
+                        </div>
+
+                        <!-- Premium Glass Box wrapping the Logo -->
+                        <div
+                            class="relative bg-brand-950/40 backdrop-blur-md p-6 sm:p-10 rounded-[32px] border border-white/10 shadow-2xl flex items-center justify-center w-64 sm:w-80 h-64 sm:h-80 transition-all duration-500 group-hover:border-white/20">
+                            <img src="logo_super_selectos.png" alt="Súper Selectos Logo"
+                                class="max-w-full max-h-full object-contain rounded-2xl shadow-inner transform group-hover:scale-105 transition-all duration-500">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-none px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 py-16">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+            <!-- Left Content Column -->
+            <div class="lg:col-span-8 space-y-12">
+
+                <!-- I. DESCRIPCIÓN DEL PUESTO -->
+                <section id="descripcion" class="scroll-mt-24 animate-fade-in-up stagger-1">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600 text-xl shadow-sm">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-slate-900">I. Descripción del Puesto <span
+                                class="text-brand-500 font-normal text-xl">(El "Qué")</span></h2>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300">
+
+                        <!-- Detalles Clave del Puesto -->
+                        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Detalles del Puesto
+                        </h3>
+                        <div
+                            class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 bg-slate-50/50 p-6 rounded-2xl border border-slate-100">
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-tag text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Nombre del
+                                        Puesto</p>
+                                    <p class="text-sm font-semibold text-slate-800">Gerente de Compras</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-sitemap text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Departamento
+                                    </p>
+                                    <p class="text-sm font-semibold text-slate-800">Dirección de Abastecimiento y
+                                        Logística</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-map-marker-alt text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Sede</p>
+                                    <p class="text-sm font-semibold text-slate-800">Oficinas Centrales — San Salvador,
+                                        El Salvador</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-user-tie text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Reporta a</p>
+                                    <p class="text-sm font-semibold text-slate-800">Director General / Gerente de
+                                        Finanzas</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-users-cog text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Supervisa a</p>
+                                    <p class="text-sm font-semibold text-slate-800">Asistentes de Compras, Analistas de
+                                        Proveedores y personal de Bodega</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-lg bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                    <i class="fas fa-calendar-alt text-sm"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Jornada</p>
+                                    <p class="text-sm font-semibold text-slate-800">Tiempo completo — Lunes a Viernes,
+                                        disponibilidad para viajes nacionales e internacionales</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-800 mb-4 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Propósito del Puesto
+                        </h3>
+                        <p class="text-slate-600 leading-relaxed text-lg mb-8">
+                            El Gerente de Compras se encargará de planificar, dirigir y controlar todos los procesos de
+                            adquisición de bienes y servicios del Grupo Calleja, garantizando el abastecimiento oportuno
+                            de las unidades operativas, la optimización del gasto corporativo y el cumplimiento de las
+                            políticas internas y normativas fiscales vigentes en El Salvador.
+                        </p>
+
+                        <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Funciones Principales
+                        </h3>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <!-- Cards for functions to make it striking -->
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-handshake"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Negociar contratos con proveedores
+                                    nacionales e internacionales, asegurando las mejores condiciones de precio, calidad
+                                    y plazo.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-file-invoice"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Gestionar el proceso completo de
+                                    órdenes de compra, desde la solicitud interna hasta la recepción y liquidación en
+                                    bodega.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-check-double"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Evaluar y homologar proveedores
+                                    conforme a los estándares de calidad y ética del Grupo Calleja.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-chart-pie"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Controlar el presupuesto de compras y
+                                    elaborar reportes mensuales de ejecución presupuestaria para la Dirección General.
+                                </p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Coordinar con el área de Finanzas la
+                                    gestión de retenciones de IVA y el cumplimiento de obligaciones fiscales derivadas
+                                    de las compras al exterior.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-boxes"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Supervisar el inventario de insumos
+                                    críticos y establecer puntos de reorden para evitar desabastecimiento.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-server"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Implementar y auditar procesos de
+                                    compras mediante el sistema ERP corporativo (SAP o equivalente).</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 hover:bg-brand-50 transition-colors group">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm mb-3 group-hover:scale-110 transition-transform">
+                                    <i class="fas fa-balance-scale"></i>
+                                </div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Elaborar análisis comparativos de
+                                    cotizaciones (cuadros comparativos) garantizando transparencia y trazabilidad en
+                                    cada adquisición.</p>
+                            </div>
+                        </div>
+
+                        <!-- Herramientas -->
+                        <h3 class="text-xl font-bold text-slate-800 mt-10 mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Herramientas
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div
+                                class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-brand-300 transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm shrink-0">
+                                    <i class="fas fa-laptop-code text-sm"></i></div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">Sistema ERP Corporativo</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Sistema ERP corporativo (SAP, Oracle o
+                                        Microsoft Dynamics).</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-brand-300 transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm shrink-0">
+                                    <i class="fas fa-file-excel text-sm"></i></div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">Microsoft Excel Avanzado</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Microsoft Excel avanzado (tablas dinámicas,
+                                        VLOOKUP, modelos de proyección de compras).</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-brand-300 transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm shrink-0">
+                                    <i class="fas fa-landmark text-sm"></i></div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">Portal del Ministerio de Hacienda
+                                    </p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Portal del Ministerio de Hacienda de El
+                                        Salvador (declaraciones en línea, retenciones IVA).</p>
+                                </div>
+                            </div>
+                            <div
+                                class="flex items-start gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100 hover:border-brand-300 transition-colors">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-brand-500 shadow-sm shrink-0">
+                                    <i class="fas fa-globe text-sm"></i></div>
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800">Comercio Exterior y FAUCA</p>
+                                    <p class="text-xs text-slate-500 mt-0.5">Plataformas de comercio exterior y FAUCA
+                                        para compras centroamericanas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Entorno Físico -->
+                        <h3 class="text-xl font-bold text-slate-800 mt-10 mb-4 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Entorno Físico
+                        </h3>
+                        <div class="bg-slate-50/50 p-5 rounded-2xl border border-slate-100 flex items-start gap-4">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-brand-100 flex items-center justify-center text-brand-600 shrink-0 mt-0.5">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed text-sm">
+                                Oficina administrativa en ambiente controlado con desplazamientos frecuentes a bodegas,
+                                centros de distribución y visitas a proveedores. Viajes nacionales e internacionales
+                                según requerimiento operativo.
+                            </p>
+                        </div>
+
+                        <!-- Responsabilidades -->
+                        <h3 class="text-xl font-bold text-slate-800 mt-10 mb-6 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-brand-500 rounded-full inline-block"></span> Responsabilidades
+                        </h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-colors flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-emerald-500 shadow-sm shrink-0">
+                                    <i class="fas fa-shield-alt text-sm"></i></div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Resguardo y correcta utilización del
+                                    presupuesto de compras asignado.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-colors flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-emerald-500 shadow-sm shrink-0">
+                                    <i class="fas fa-user-shield text-sm"></i></div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Confidencialidad de los contratos,
+                                    precios negociados y datos financieros de los proveedores.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-colors flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-emerald-500 shadow-sm shrink-0">
+                                    <i class="fas fa-hourglass-half text-sm"></i></div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Cumplimiento de los tiempos de entrega
+                                    pactados para no afectar la operación del Grupo.</p>
+                            </div>
+                            <div
+                                class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-colors flex gap-3">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white flex items-center justify-center text-emerald-500 shadow-sm shrink-0">
+                                    <i class="fas fa-users text-sm"></i></div>
+                                <p class="text-sm text-slate-700 leading-relaxed">Supervisión del personal a cargo y su
+                                    desarrollo profesional.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- II. ESPECIFICACIÓN DEL PUESTO -->
+                <section class="animate-fade-in-up stagger-2">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600 text-xl shadow-sm">
+                            <i class="fas fa-user-tie text-accent-500"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-slate-900">II. Especificación del Puesto <span
+                                class="text-brand-500 font-normal text-xl">(El "Quién")</span></h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100">
+                        <div class="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100">
+
+                            <!-- Educación y Experiencia -->
+                            <div class="p-8 space-y-8">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500">
+                                            <i class="fas fa-graduation-cap text-accent-500"></i></div> Educación
+                                        (Formación Académica)
+                                    </h3>
+                                    <ul class="space-y-3 text-slate-600 text-sm">
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-certificate text-accent-500 mt-1"></i> <span>Licenciatura
+                                                en Administración de Empresas, Contaduría Pública, Ingeniería Industrial
+                                                o carrera afín (título universitario indispensable).</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-certificate text-accent-500 mt-1"></i> <span><strong
+                                                    class="text-slate-800">Deseable:</strong> Maestría en Supply Chain
+                                                Management, Logística o MBA con énfasis en Operaciones.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-certificate text-accent-500 mt-1"></i> <span>Cursos o
+                                                certificaciones en gestión de compras (CIPS, APICS o equivalente) son
+                                                una ventaja competitiva.</span></li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500">
+                                            <i class="fas fa-briefcase text-accent-500"></i></div> Experiencia
+                                    </h3>
+                                    <ul class="space-y-3 text-slate-600 text-sm">
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-medal text-accent-500 mt-1"></i> <span>Mínimo 5 años de
+                                                experiencia en puestos de compras, abastecimiento o cadena de
+                                                suministro.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-medal text-accent-500 mt-1"></i> <span>Al menos 2 años
+                                                ejerciendo funciones de liderazgo o jefatura de equipos de
+                                                compras.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-medal text-accent-500 mt-1"></i> <span>Experiencia
+                                                comprobada en negociación con proveedores nacionales e internacionales y
+                                                manejo de contratos.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-medal text-accent-500 mt-1"></i> <span>Experiencia en
+                                                empresas de distribución, retail o grupos corporativos diversificados
+                                                (preferible experiencia en sector similar al Grupo Calleja).</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Habilidades -->
+                            <div class="p-8 space-y-8 bg-slate-50/50">
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500">
+                                            <i class="fas fa-laptop-code text-brand-500"></i></div> Habilidades Técnicas
+                                        (Hard Skills)
+                                    </h3>
+                                    <ul class="space-y-3 text-slate-600 text-sm">
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Dominio
+                                                avanzado de Microsoft Excel (modelos financieros, dashboards de
+                                                inventario, análisis de proveedores).</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Manejo de
+                                                ERP corporativo a nivel usuario avanzado (módulo de
+                                                compras/logística).</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i>
+                                            <span>Conocimiento del marco legal salvadoreño: Ley del IVA, Código
+                                                Tributario, normativa de importaciones y FAUCA.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Capacidad
+                                                para elaborar y analizar cuadros comparativos de cotizaciones y
+                                                contratos de suministro.</span></li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 rounded-lg bg-brand-50 flex items-center justify-center text-brand-500">
+                                            <i class="fas fa-users text-brand-500"></i></div> Competencias Conductuales
+                                        (Soft Skills)
+                                    </h3>
+                                    <ul class="space-y-3 text-slate-600 text-sm">
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Honestidad
+                                                e integridad inquebrantable en el manejo de recursos corporativos y
+                                                relaciones con proveedores.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Liderazgo
+                                                efectivo y capacidad de motivar y desarrollar equipos de trabajo.</span>
+                                        </li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Negociación
+                                                asertiva y comunicación clara con proveedores, pares y alta
+                                                dirección.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Orientación
+                                                a resultados con enfoque en ahorro, calidad y cumplimiento de
+                                                plazos.</span></li>
+                                        <li class="flex items-start gap-3"><i
+                                                class="fas fa-check-circle text-emerald-500 mt-1"></i> <span>Trabajo en
+                                                equipo y coordinación interdepartamental (Finanzas, Operaciones,
+                                                Bodega).</span></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Requisitos -->
+                        <div class="border-t border-slate-100 p-8 grid md:grid-cols-2 gap-8">
+                            <div>
+                                <h3 class="text-sm uppercase tracking-wider font-bold text-slate-400 mb-3">Requisitos
+                                    Mentales</h3>
+                                <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4 marker:text-accent-500">
+                                    <li>Alto nivel de razonamiento analítico y numérico para evaluar cotizaciones,
+                                        proyecciones de demanda y análisis costo-beneficio.</li>
+                                    <li>Capacidad para la toma de decisiones bajo presión, especialmente en situaciones
+                                        de desabastecimiento o cambios de mercado.</li>
+                                    <li>Atención al detalle en la revisión de contratos, órdenes de compra y
+                                        documentación aduanal.</li>
+                                    <li>Pensamiento estratégico para anticipar necesidades de insumos y planificar
+                                        compras a largo plazo.</li>
+                                    <li>Resistencia a la fatiga mental durante cierres de presupuesto, auditorías o
+                                        picos de demanda operativa.</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h3 class="text-sm uppercase tracking-wider font-bold text-slate-400 mb-3">Requisitos
+                                    Físicos</h3>
+                                <ul class="space-y-2 text-sm text-slate-600 list-disc pl-4 marker:text-accent-500">
+                                    <li>Tolerancia a jornadas prolongadas frente a pantallas durante procesos de
+                                        licitación o cierre mensual.</li>
+                                    <li>Disponibilidad para desplazamientos frecuentes (visitas a proveedores, bodegas y
+                                        puertos de entrada).</li>
+                                    <li>Manejo de vehículo con licencia vigente (categoría liviana).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- III. PERFIL IDEAL (Nuevo/Tabla) -->
+                <section id="perfil" class="scroll-mt-24 animate-fade-in-up stagger-3">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-900 flex items-center justify-center text-accent-400 text-xl shadow-sm">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-slate-900">III. Perfil del Candidato Ideal <span
+                                class="text-brand-500 font-normal text-xl">— Ficha de Especificación</span></h2>
+                    </div>
+
+                    <div class="bg-white rounded-3xl overflow-hidden shadow-sm border border-slate-100">
+                        <div class="p-6 bg-slate-50/50 border-b border-slate-100">
+                            <p class="text-slate-600 text-sm md:text-base">
+                                Ficha técnica consolidada que resume las especificaciones críticas y requisitos
+                                indispensables del perfil que Grupo Calleja busca para el puesto:
+                            </p>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm text-slate-600 border-collapse">
+                                <thead>
+                                    <tr class="bg-brand-900 text-white">
+                                        <th
+                                            class="py-4 px-6 font-heading font-semibold tracking-wider text-xs uppercase border-b border-brand-800">
+                                            Especificación</th>
+                                        <th
+                                            class="py-4 px-6 font-heading font-semibold tracking-wider text-xs uppercase border-b border-brand-800">
+                                            Requisito Indispensable (Perfil Mínimo)</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100">
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-brand-900 bg-slate-50/30 w-1/3">1. Educación
+                                        </td>
+                                        <td class="py-4 px-6 text-slate-700">Licenciatura en Administración, Contaduría
+                                            o afín. Deseable Maestría en Supply Chain o MBA.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-brand-900 bg-slate-50/30">2. Experiencia
+                                        </td>
+                                        <td class="py-4 px-6 text-slate-700">Mínimo 5 años en áreas de compras,
+                                            abastecimiento o cadena de suministro, con al menos 2 años liderando equipos
+                                            de trabajo.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-brand-900 bg-slate-50/30">3. Requisitos
+                                            Mentales</td>
+                                        <td class="py-4 px-6 text-slate-700">Razonamiento analítico y numérico avanzado,
+                                            toma de decisiones bajo presión, pensamiento estratégico y atención extrema
+                                            al detalle.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-brand-900 bg-slate-50/30">4. Requisitos
+                                            Físicos</td>
+                                        <td class="py-4 px-6 text-slate-700">Tolerancia a jornadas prolongadas frente a
+                                            pantallas, disponibilidad para visitas a proveedores y bodegas en puertos,
+                                            licencia de conducir vigente.</td>
+                                    </tr>
+                                    <tr class="hover:bg-slate-50/50 transition-colors">
+                                        <td class="py-4 px-6 font-bold text-brand-900 bg-slate-50/30">5. Habilidades /
+                                            Integridad</td>
+                                        <td class="py-4 px-6 text-slate-700 font-semibold text-brand-950">Excel
+                                            avanzado, ERP (SAP o similar), legislación fiscal salvadoreña (IVA,
+                                            retenciones), asertividad de negociación y ética inquebrantable.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- IV. PROCESO DE POSTULACIÓN (Sección Principal Principal) -->
+                <section id="proceso-postulacion" class="scroll-mt-24 animate-fade-in-up stagger-3">
+                    <div class="flex items-center gap-4 mb-8">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-600 text-xl shadow-sm">
+                            <i class="fas fa-clipboard-list text-accent-500"></i>
+                        </div>
+                        <h2 class="font-heading text-3xl font-bold text-slate-900">IV. Proceso de Selección <span
+                                class="text-brand-500 font-normal text-xl">(Etapas y Fechas)</span></h2>
+                    </div>
+
+                    <div
+                        class="bg-white rounded-3xl p-8 shadow-sm border border-slate-100 hover:shadow-md transition-shadow duration-300">
+                        <p class="text-slate-600 leading-relaxed mb-8">
+                            Nuestro proceso de reclutamiento está diseñado para identificar al talento más capacitado y
+                            alineado con los valores éticos de Grupo Calleja. A continuación se presentan las etapas
+                            clave de la convocatoria:
+                        </p>
+
+                        <!-- Timeline steps -->
+                        <div class="relative pl-6 border-l-2 border-brand-200 space-y-8">
+
+                            <!-- Paso 1 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[31px] top-0.5 w-4.5 h-4.5 rounded-full bg-accent-500 border-4 border-white flex items-center justify-center">
+                                </div>
+                                <div
+                                    class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-all">
+                                    <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                        <h4 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                                            <span class="text-accent-600 font-extrabold text-sm">Fase 1:</span>
+                                            Recepción de Postulaciones y CVs
+                                        </h4>
+                                        <span
+                                            class="px-3 py-1 bg-brand-50 text-brand-600 text-xs font-bold rounded-full border border-brand-100">20
+                                            de Mayo al 10 de Junio</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Recepción formal de expedientes mediante el formulario en línea o correo
+                                        electrónico. Todos los perfiles son evaluados preliminarmente contra el perfil
+                                        mínimo requerido.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Paso 2 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[31px] top-0.5 w-4.5 h-4.5 rounded-full bg-brand-900 border-4 border-white flex items-center justify-center">
+                                </div>
+                                <div
+                                    class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-all">
+                                    <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                        <h4 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                                            <span class="text-brand-600 font-extrabold text-sm">Fase 2:</span>
+                                            Evaluación Técnica y Psicométrica
+                                        </h4>
+                                        <span
+                                            class="px-3 py-1 bg-brand-50 text-brand-600 text-xs font-bold rounded-full border border-brand-100">11
+                                            al 15 de Junio</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Los candidatos seleccionados realizarán una prueba de conocimiento de ERP (SAP),
+                                        modelos analíticos de Excel, y un caso práctico de elaboración de cuadros
+                                        comparativos de cotizaciones.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Paso 3 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[31px] top-0.5 w-4.5 h-4.5 rounded-full bg-brand-900 border-4 border-white flex items-center justify-center">
+                                </div>
+                                <div
+                                    class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-all">
+                                    <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                        <h4 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                                            <span class="text-brand-600 font-extrabold text-sm">Fase 3:</span> Paneles
+                                            de Entrevistas Directivas
+                                        </h4>
+                                        <span
+                                            class="px-3 py-1 bg-brand-50 text-brand-600 text-xs font-bold rounded-full border border-brand-100">16
+                                            al 20 de Junio</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Entrevistas formales en persona con la Dirección General y la Gerencia de
+                                        Finanzas en las Oficinas Centrales en San Salvador, enfocadas en la visión
+                                        estratégica y resolución de casos de negocio complejos.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Paso 4 -->
+                            <div class="relative">
+                                <div
+                                    class="absolute -left-[31px] top-0.5 w-4.5 h-4.5 rounded-full bg-brand-900 border-4 border-white flex items-center justify-center">
+                                </div>
+                                <div
+                                    class="bg-slate-50 p-5 rounded-2xl border border-slate-100 hover:border-brand-300 transition-all">
+                                    <div class="flex justify-between items-start flex-wrap gap-2 mb-2">
+                                        <h4 class="font-bold text-slate-800 flex items-center gap-2 text-base">
+                                            <span class="text-brand-600 font-extrabold text-sm">Fase 4:</span> Decisión
+                                            Final y Contratación
+                                        </h4>
+                                        <span
+                                            class="px-3 py-1 bg-emerald-50 text-emerald-600 text-xs font-bold rounded-full border border-emerald-100">A
+                                            partir del 22 de Junio</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 leading-relaxed">
+                                        Validación de referencias finales, presentación de oferta formal de contratación
+                                        y coordinación de inducción al puesto para inicio inmediato de funciones
+                                        corporativas.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <!-- Right Sidebar Column -->
+            <div class="lg:col-span-4">
+                <div class="sticky top-28 space-y-6">
+
+                    <!-- Resumen Quick Info Card -->
+                    <div
+                        class="bg-white rounded-3xl p-6 shadow-sm border border-slate-100 animate-fade-in-up stagger-2">
+                        <h3
+                            class="font-heading font-bold text-xl text-slate-900 mb-5 pb-4 border-b border-slate-100 flex items-center gap-2">
+                            <span class="w-1.5 h-6 bg-accent-500 rounded-full inline-block"></span> Vista Rápida
+                        </h3>
+
+                        <div class="space-y-5">
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                    <i class="fas fa-sitemap text-accent-500"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Reporta a</p>
+                                    <p class="text-sm font-semibold text-slate-700">Director General / Gerente de
+                                        Finanzas</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                    <i class="fas fa-users-cog text-accent-500"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Supervisa a</p>
+                                    <p class="text-sm font-semibold text-slate-700">Asistentes de Compras, Analistas y
+                                        personal de Bodega</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                    <i class="fas fa-building text-accent-500"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Entorno Físico
+                                    </p>
+                                    <p class="text-xs text-slate-600 leading-relaxed font-medium">Oficina administrativa
+                                        con visitas a bodegas e inspección a proveedores locales e internacionales.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div
+                                    class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-brand-600 shrink-0">
+                                    <i class="fas fa-tools text-accent-500"></i></div>
+                                <div>
+                                    <p class="text-xs text-slate-400 font-bold uppercase tracking-wider">Herramientas
+                                        Clave</p>
+                                    <p class="text-xs text-slate-600 leading-relaxed font-medium">ERP (SAP), Excel
+                                        Avanzado, Portal del Min. de Hacienda de El Salvador.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Call to action Card -->
+                    <div id="postulacion"
+                        class="scroll-mt-28 bg-brand-900 text-white rounded-3xl p-1 shadow-lg animate-fade-in-up stagger-4 relative overflow-hidden group">
+                        <!-- BG elements -->
+                        <div
+                            class="absolute -right-10 -top-10 w-40 h-40 bg-accent-500/20 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity">
+                        </div>
+                        <div
+                            class="absolute -left-10 -bottom-10 w-40 h-40 bg-brand-500/20 rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity">
+                        </div>
+
+                        <div
+                            class="relative bg-brand-950/90 backdrop-blur-sm rounded-[23px] p-6 h-full border border-brand-800">
+                            <span
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-500/10 border border-accent-500/30 text-accent-400 text-xs font-bold mb-4 uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-accent-500 animate-pulse"></span> Convocatoria
+                                Abierta
+                            </span>
+                            <h3 class="font-heading font-bold text-2xl mb-2 text-white">Postulación Express</h3>
+                            <p class="text-brand-200 text-sm mb-6 font-light">Envía tu CV directamente al equipo de
+                                selección y participa de este proceso directivo.</p>
+
+                            <div class="bg-brand-950/80 rounded-2xl p-4 mb-6 border border-brand-800">
+                                <div class="flex items-center gap-3 mb-2">
+                                    <i class="fas fa-calendar-check text-accent-400 text-xl"></i>
+                                    <div>
+                                        <p class="text-[10px] text-brand-300 uppercase tracking-wide font-bold">Fecha
+                                            Límite</p>
+                                        <p class="text-sm font-bold text-white">30 de Junio de 2026</p>
+                                    </div>
+                                </div>
+                                <div class="mt-3 pt-3 border-t border-brand-800 flex items-center gap-3">
+                                    <i class="fas fa-hashtag text-accent-400 text-xl"></i>
+                                    <div>
+                                        <p class="text-[10px] text-brand-300 uppercase tracking-wide font-bold">
+                                            Referencia de Aplicación</p>
+                                        <p class="text-sm font-bold text-white">GC-RH-2026-007</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-xs font-bold mb-3 text-brand-100 uppercase tracking-wide">Documentación
+                                requerida:</p>
+                            <ul class="space-y-2 text-xs text-brand-200 mb-8 font-light">
+                                <li class="flex items-start gap-2"><i
+                                        class="fas fa-file-pdf text-accent-400 mt-0.5"></i> <span>Currículum Vitae con
+                                        foto reciente.</span></li>
+                                <li class="flex items-start gap-2"><i
+                                        class="fas fa-file-pdf text-accent-400 mt-0.5"></i> <span>Copia legalizada de
+                                        Título Universitario.</span></li>
+                                <li class="flex items-start gap-2"><i
+                                        class="fas fa-file-pdf text-accent-400 mt-0.5"></i> <span>Carta de Presentación
+                                        / Motivación.</span></li>
+                                <li class="flex items-start gap-2"><i
+                                        class="fas fa-file-pdf text-accent-400 mt-0.5"></i> <span>Referencias
+                                        profesionales actualizadas.</span></li>
+                            </ul>
+
+                            <button onclick="openApplicationModal()"
+                                class="block w-full bg-accent-500 hover:bg-accent-400 text-brand-950 text-center font-bold py-4 px-6 rounded-xl shadow-lg shadow-accent-500/20 transform hover:-translate-y-1 transition-all duration-300">
+                                Aplicar en Línea <i class="fas fa-paper-plane ml-2"></i>
+                            </button>
+
+                            <p class="text-[10px] text-brand-300/80 mt-4 text-center leading-relaxed">
+                                Correo: <span class="font-semibold text-white">rrhh@grupocallejas.com.sv</span><br>
+                                Asunto: <span class="font-mono text-accent-300 text-[9px]">"Aplicación Gerente de
+                                    Compras GC-RH-2026-007"</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-8">
+        <div class="w-full px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+                <div>
+                    <div
+                        class="flex items-center gap-2 justify-center md:justify-start text-brand-600 font-bold text-xl mb-2 font-heading">
+                        <img src="logo_grupo_calleja.png" alt="Grupo Calleja" class="h-6 w-auto object-contain">
+                        <span class="text-slate-800 font-bold">Grupo Calleja</span>
+                    </div>
+                    <p class="text-sm text-slate-500">Comprometidos con la excelencia y el desarrollo del talento humano
+                        salvadoreño.</p>
+                </div>
+                <div
+                    class="text-sm text-slate-400 bg-slate-50 px-4 py-2 rounded-lg border border-slate-100 flex items-center gap-2">
+                    <i class="fas fa-lock text-brand-500"></i> Este documento es confidencial y de uso exclusivo del
+                    Departamento de Recursos Humanos de Súper Selectos.
+                </div>
+            </div>
+            <div class="border-t border-slate-100 mt-6 pt-6 text-center text-xs text-slate-400">
+                &copy; 2026 Grupo Calleja. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    </footer>
+
+    <!-- Interactive Application Portal Modal -->
+    <div id="appModal"
+        class="fixed inset-0 z-[100] hidden overflow-y-auto bg-slate-900/65 backdrop-blur-md flex items-center justify-center p-4">
+        <div
+            class="relative bg-white w-full max-w-4xl rounded-[32px] shadow-2xl border border-slate-200 overflow-hidden transform scale-95 opacity-0 transition-all duration-500 flex flex-col max-h-[92vh]">
+
+            <!-- Modal Header -->
+            <div class="bg-brand-900 text-white px-8 py-5 flex justify-between items-center shrink-0">
+                <div class="flex items-center gap-3">
+                    <img src="logo_super_selectos.png" alt="Súper Selectos Logo"
+                        class="h-8 w-auto object-contain rounded-md bg-white p-1">
+                    <div>
+                        <h3 class="font-heading font-bold text-lg leading-tight">Portal de Postulación en Línea</h3>
+                        <p class="text-[10px] text-accent-400 font-bold uppercase tracking-wider">Convocatoria: Gerente
+                            de Compras</p>
+                    </div>
+                </div>
+                <button onclick="closeApplicationModal()"
+                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content -->
+            <div class="p-8 overflow-y-auto flex-1 bg-slate-50/50" id="modalMainContent">
+
+                <!-- Form steps navigation indicator -->
+                <div class="flex items-center justify-between mb-8 max-w-md mx-auto relative">
+                    <div class="absolute top-1/2 left-0 right-0 h-[2px] bg-slate-200 -translate-y-1/2 z-0"></div>
+                    <div class="absolute top-1/2 left-0 right-0 h-[2px] bg-brand-500 -translate-y-1/2 z-0 w-0 transition-all duration-500"
+                        id="stepBar"></div>
+
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all"
+                            id="stepIndicator1">1</div>
+                        <span class="text-[10px] text-brand-700 font-bold uppercase tracking-wide">Datos</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all"
+                            id="stepIndicator2">2</div>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Experiencia</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all"
+                            id="stepIndicator3">3</div>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Estudios</span>
+                    </div>
+                </div>
+
+                <!-- Form start -->
+                <form id="cvApplyForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+
+                    <!-- Step 1: Datos Personales -->
+                    <div id="step1Content" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="fullName">Nombre Completo <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="fullName"
+                                    placeholder="Ej. Allison Valeria Gutiérrez Castro"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="dui">DUI <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="dui" placeholder="Ej. 007731759-1"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="email">Correo Electrónico <span class="text-rose-500">*</span></label>
+                                <input required type="email" id="email" placeholder="Ej. allisonvolkov351@gmail.com"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="age">Edad <span class="text-rose-500">*</span></label>
+                                <input required type="number" id="age" placeholder="Ej. 28"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="civilStatus">Estado Civil <span class="text-rose-500">*</span></label>
+                                <select required id="civilStatus"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="Soltero/a">Soltero/a</option>
+                                    <option value="Casado/a">Casado/a</option>
+                                    <option value="Divorciado/a">Divorciado/a</option>
+                                    <option value="Viudo/a">Viudo/a</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="nationality">Nacionalidad <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="nationality" placeholder="Ej. Salvadoreña"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="address">Dirección de Residencia <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="address" placeholder="Ej. San Salvador, El Salvador"
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Perfil y Experiencia -->
+                    <div id="step2Content" class="space-y-6 hidden">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                    for="profProfile">Perfil Profesional <span class="text-rose-500">*</span></label>
+                                <textarea required id="profProfile" rows="3"
+                                    placeholder="Ej. Profesional en Administración de Empresas con experiencia en el área de compras y gestión administrativa. Destaca por su capacidad de negociación..."
+                                    class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                            </div>
+
+                            <div class="border-t border-slate-200 pt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i
+                                        class="fas fa-history text-brand-500"></i> Último Empleo / Experiencia Clave
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="md:col-span-1">
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="expCompany">Empresa <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expCompany" placeholder="Ej. Pollo Campero"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-1">
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="expRole">Cargo <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expRole" placeholder="Ej. Gerente de Compras"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-1">
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="expPeriod">Período <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expPeriod" placeholder="Ej. 2021 - 2025"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-3">
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="expResponsibilities">Responsabilidades principales (Una por línea, ej.
+                                            Negociación de contratos) <span class="text-rose-500">*</span></label>
+                                        <textarea required id="expResponsibilities" rows="4"
+                                            placeholder="Ej.&#10;Supervisión y coordinación del proceso de compras de insumos.&#10;Negociación con proveedores para obtener mejores condiciones.&#10;Control y seguimiento de inventarios."
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Formación y Habilidades -->
+                    <div id="step3Content" class="space-y-6 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i
+                                        class="fas fa-graduation-cap text-brand-500"></i> Formación Académica</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="eduUni">Universidad y Carrera <span
+                                                class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduUni"
+                                            placeholder="Ej. Universidad Don Bosco - Lic. en Administración"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="eduUniPeriod">Periodo Universidad <span
+                                                class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduUniPeriod" placeholder="Ej. 2015 - 2020"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="eduSchool">Colegio / Instituto (Bachillerato) <span
+                                                class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduSchool"
+                                            placeholder="Ej. Instituto Católico Padre Richard Mangini"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2"
+                                            for="eduSchoolPeriod">Periodo Bachillerato <span
+                                                class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduSchoolPeriod" placeholder="Ej. 2013 - 2015"
+                                            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 border-t border-slate-200 pt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i
+                                        class="fas fa-list-check text-brand-500"></i> Habilidades y Herramientas</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Habilidades
+                                            Clave (Selecciona al menos 3)</label>
+                                        <div class="space-y-2 max-h-36 overflow-y-auto p-3 border border-slate-200 rounded-xl bg-white"
+                                            id="skillsSelector">
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="Liderazgo y trabajo en equipo"
+                                                    class="form-checkbox text-brand-500 rounded"> Liderazgo y trabajo en
+                                                equipo</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="Negociación con proveedores"
+                                                    class="form-checkbox text-brand-500 rounded"> Negociación con
+                                                proveedores</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="Organización administrativa"
+                                                    class="form-checkbox text-brand-500 rounded"> Organización
+                                                administrativa</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="Manejo de inventarios"
+                                                    class="form-checkbox text-brand-500 rounded"> Manejo de
+                                                inventarios</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="Resolución de problemas"
+                                                    class="form-checkbox text-brand-500 rounded"> Resolución de
+                                                problemas</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="Comunicación efectiva"
+                                                    class="form-checkbox text-brand-500 rounded"> Comunicación
+                                                efectiva</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="Gestión del tiempo"
+                                                    class="form-checkbox text-brand-500 rounded"> Gestión del
+                                                tiempo</label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Herramientas
+                                            ERP y Office</label>
+                                        <div class="space-y-2 max-h-36 overflow-y-auto p-3 border border-slate-200 rounded-xl bg-white"
+                                            id="toolsSelector">
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="SAP ERP"
+                                                    class="form-checkbox text-brand-500 rounded"> SAP ERP</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="Softland ERP"
+                                                    class="form-checkbox text-brand-500 rounded"> Softland ERP</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" checked value="Microsoft Excel"
+                                                    class="form-checkbox text-brand-500 rounded"> Microsoft
+                                                Excel</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="Microsoft Word"
+                                                    class="form-checkbox text-brand-500 rounded"> Microsoft Word</label>
+                                            <label
+                                                class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input
+                                                    type="checkbox" value="PowerPoint"
+                                                    class="form-checkbox text-brand-500 rounded"> PowerPoint</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Controls -->
+                    <div class="flex justify-between items-center border-t border-slate-200 pt-6 shrink-0">
+                        <button type="button" id="prevBtn" onclick="navigateStep(-1)"
+                            class="px-6 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors hidden">
+                            Anterior
+                        </button>
+                        <div class="flex-1"></div>
+                        <button type="button" id="nextBtn" onclick="navigateStep(1)"
+                            class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-500 transition-colors">
+                            Siguiente
+                        </button>
+                        <button type="submit" id="submitBtn"
+                            class="px-8 py-3 rounded-xl bg-accent-500 hover:bg-accent-400 text-brand-950 font-bold shadow-lg shadow-accent-500/10 transition-all hidden">
+                            Enviar Solicitud <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Printable/Specific Styles for generated CV -->
+    <style>
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+
+            #printableResumeArea,
+            #printableResumeArea * {
+                visibility: visible;
+            }
+
+            #printableResumeArea {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+            }
+        }
+    </style>
+
+    <script>
+        // Scroll Navbar Styling
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-md');
+                nav.classList.remove('shadow-sm');
+                nav.style.background = 'rgba(255, 255, 255, 0.95)';
+            } else {
+                nav.classList.remove('shadow-md');
+                nav.classList.add('shadow-sm');
+                nav.style.background = 'rgba(255, 255, 255, 0.85)';
+            }
+        });
+
+        // Application Modal State Management
+        let currentStep = 1;
+
+        function openApplicationModal() {
+            const modal = document.getElementById('appModal');
+            const inner = modal.firstElementChild;
+
+            // Restore default form HTML structure in case it was previously submitted
+            document.getElementById('modalMainContent').innerHTML = `
+                <!-- Form steps navigation indicator -->
+                <div class="flex items-center justify-between mb-8 max-w-md mx-auto relative">
+                    <div class="absolute top-1/2 left-0 right-0 h-[2px] bg-slate-200 -translate-y-1/2 z-0"></div>
+                    <div class="absolute top-1/2 left-0 right-0 h-[2px] bg-brand-500 -translate-y-1/2 z-0 w-0 transition-all duration-500" id="stepBar"></div>
+                    
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all" id="stepIndicator1">1</div>
+                        <span class="text-[10px] text-brand-700 font-bold uppercase tracking-wide">Datos</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all" id="stepIndicator2">2</div>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Experiencia</span>
+                    </div>
+                    <div class="relative z-10 flex flex-col items-center gap-1">
+                        <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all" id="stepIndicator3">3</div>
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wide">Estudios</span>
+                    </div>
+                </div>
+
+                <!-- Form start -->
+                <form id="cvApplyForm" onsubmit="handleFormSubmit(event)" class="space-y-6">
+                    
+                    <!-- Step 1: Datos Personales -->
+                    <div id="step1Content" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="fullName">Nombre Completo <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="fullName" placeholder="Ej. Allison Valeria Gutiérrez Castro" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="dui">DUI <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="dui" placeholder="Ej. 007731759-1" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="email">Correo Electrónico <span class="text-rose-500">*</span></label>
+                                <input required type="email" id="email" placeholder="Ej. allisonvolkov351@gmail.com" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="age">Edad <span class="text-rose-500">*</span></label>
+                                <input required type="number" id="age" placeholder="Ej. 28" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="civilStatus">Estado Civil <span class="text-rose-500">*</span></label>
+                                <select required id="civilStatus" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    <option value="" disabled selected>Selecciona una opción</option>
+                                    <option value="Soltero/a">Soltero/a</option>
+                                    <option value="Casado/a">Casado/a</option>
+                                    <option value="Divorciado/a">Divorciado/a</option>
+                                    <option value="Viudo/a">Viudo/a</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="nationality">Nacionalidad <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="nationality" placeholder="Ej. Salvadoreña" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="address">Dirección de Residencia <span class="text-rose-500">*</span></label>
+                                <input required type="text" id="address" placeholder="Ej. San Salvador, El Salvador" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Perfil y Experiencia -->
+                    <div id="step2Content" class="space-y-6 hidden">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="profProfile">Perfil Profesional <span class="text-rose-500">*</span></label>
+                                <textarea required id="profProfile" rows="3" placeholder="Ej. Profesional en Administración de Empresas con experiencia en el área de compras y gestión administrativa. Destaca por su capacidad de negociación..." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                            </div>
+                            
+                            <div class="border-t border-slate-200 pt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i class="fas fa-history text-brand-500"></i> Último Empleo / Experiencia Clave</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                    <div class="md:col-span-1">
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="expCompany">Empresa <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expCompany" placeholder="Ej. Pollo Campero" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-1">
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="expRole">Cargo <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expRole" placeholder="Ej. Gerente de Compras" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-1">
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="expPeriod">Período <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="expPeriod" placeholder="Ej. 2021 - 2025" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div class="md:col-span-3">
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="expResponsibilities">Responsabilidades principales (Una por línea, ej. Negociación de contratos) <span class="text-rose-500">*</span></label>
+                                        <textarea required id="expResponsibilities" rows="4" placeholder="Ej.&#10;Supervisión y coordinación del proceso de compras de insumos.&#10;Negociación con proveedores para obtener mejores condiciones.&#10;Control y seguimiento de inventarios." class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Formación y Habilidades -->
+                    <div id="step3Content" class="space-y-6 hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="md:col-span-2">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i class="fas fa-graduation-cap text-brand-500"></i> Formación Académica</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="eduUni">Universidad y Carrera <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduUni" placeholder="Ej. Universidad Don Bosco - Lic. en Administración" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="eduUniPeriod">Periodo Universidad <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduUniPeriod" placeholder="Ej. 2015 - 2020" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="eduSchool">Colegio / Instituto (Bachillerato) <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduSchool" placeholder="Ej. Instituto Católico Padre Richard Mangini" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2" for="eduSchoolPeriod">Periodo Bachillerato <span class="text-rose-500">*</span></label>
+                                        <input required type="text" id="eduSchoolPeriod" placeholder="Ej. 2013 - 2015" class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-500 transition-colors">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-2 border-t border-slate-200 pt-6">
+                                <h4 class="font-bold text-slate-800 text-sm mb-4 flex items-center gap-2"><i class="fas fa-list-check text-brand-500"></i> Habilidades y Herramientas</h4>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Habilidades Clave (Selecciona al menos 3)</label>
+                                        <div class="space-y-2 max-h-36 overflow-y-auto p-3 border border-slate-200 rounded-xl bg-white" id="skillsSelector">
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="Liderazgo y trabajo en equipo" class="form-checkbox text-brand-500 rounded"> Liderazgo y trabajo en equipo</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="Negociación con proveedores" class="form-checkbox text-brand-500 rounded"> Negociación con proveedores</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="Organización administrativa" class="form-checkbox text-brand-500 rounded"> Organización administrativa</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="Manejo de inventarios" class="form-checkbox text-brand-500 rounded"> Manejo de inventarios</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="Resolución de problemas" class="form-checkbox text-brand-500 rounded"> Resolución de problemas</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="Comunicación efectiva" class="form-checkbox text-brand-500 rounded"> Comunicación efectiva</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="Gestión del tiempo" class="form-checkbox text-brand-500 rounded"> Gestión del tiempo</label>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-slate-600 uppercase tracking-wider mb-2">Herramientas ERP y Office</label>
+                                        <div class="space-y-2 max-h-36 overflow-y-auto p-3 border border-slate-200 rounded-xl bg-white" id="toolsSelector">
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="SAP ERP" class="form-checkbox text-brand-500 rounded"> SAP ERP</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="Softland ERP" class="form-checkbox text-brand-500 rounded"> Softland ERP</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" checked value="Microsoft Excel" class="form-checkbox text-brand-500 rounded"> Microsoft Excel</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="Microsoft Word" class="form-checkbox text-brand-500 rounded"> Microsoft Word</label>
+                                            <label class="flex items-center gap-2 text-sm text-slate-700 cursor-pointer"><input type="checkbox" value="PowerPoint" class="form-checkbox text-brand-500 rounded"> PowerPoint</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step Controls -->
+                    <div class="flex justify-between items-center border-t border-slate-200 pt-6 shrink-0">
+                        <button type="button" id="prevBtn" onclick="navigateStep(-1)" class="px-6 py-2.5 rounded-xl border border-slate-200 text-slate-600 font-bold hover:bg-slate-50 transition-colors hidden">
+                            Anterior
+                        </button>
+                        <div class="flex-1"></div>
+                        <button type="button" id="nextBtn" onclick="navigateStep(1)" class="px-6 py-2.5 rounded-xl bg-brand-600 text-white font-bold hover:bg-brand-500 transition-colors">
+                            Siguiente
+                        </button>
+                        <button type="submit" id="submitBtn" class="px-8 py-3 rounded-xl bg-accent-500 hover:bg-accent-400 text-brand-950 font-bold shadow-lg shadow-accent-500/10 transition-all hidden">
+                            Enviar Solicitud <i class="fas fa-paper-plane ml-2"></i>
+                        </button>
+                    </div>
+                </form>
+            `;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                inner.classList.remove('scale-95', 'opacity-0');
+                inner.classList.add('scale-100', 'opacity-100');
+            }, 50);
+            document.body.classList.add('overflow-hidden');
+            currentStep = 1;
+            updateStepView();
+        }
+
+        function closeApplicationModal() {
+            const modal = document.getElementById('appModal');
+            const inner = modal.firstElementChild;
+            inner.classList.remove('scale-100', 'opacity-100');
+            inner.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('overflow-hidden');
+            }, 300);
+        }
+
+        function navigateStep(direction) {
+            const stepContent = document.getElementById(`step${currentStep}Content`);
+            const inputs = stepContent.querySelectorAll('input, select, textarea');
+
+            let valid = true;
+            if (direction > 0) {
+                inputs.forEach(input => {
+                    if (!input.checkValidity()) {
+                        input.reportValidity();
+                        valid = false;
+                    }
+                });
+            }
+
+            if (!valid) return;
+
+            currentStep += direction;
+            updateStepView();
+        }
+
+        function updateStepView() {
+            document.getElementById('step1Content').classList.add('hidden');
+            document.getElementById('step2Content').classList.add('hidden');
+            document.getElementById('step3Content').classList.add('hidden');
+
+            document.getElementById(`step${currentStep}Content`).classList.remove('hidden');
+
+            const stepBar = document.getElementById('stepBar');
+            const ind1 = document.getElementById('stepIndicator1');
+            const ind2 = document.getElementById('stepIndicator2');
+            const ind3 = document.getElementById('stepIndicator3');
+
+            if (currentStep === 1) {
+                stepBar.style.width = '0%';
+                ind1.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                ind2.className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all';
+                ind3.className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all';
+                document.getElementById('prevBtn').classList.add('hidden');
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            } else if (currentStep === 2) {
+                stepBar.style.width = '50%';
+                ind1.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                ind2.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                ind3.className = 'w-8 h-8 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-xs font-bold transition-all';
+                document.getElementById('prevBtn').classList.remove('hidden');
+                document.getElementById('nextBtn').classList.remove('hidden');
+                document.getElementById('submitBtn').classList.add('hidden');
+            } else if (currentStep === 3) {
+                stepBar.style.width = '100%';
+                ind1.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                ind2.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                ind3.className = 'w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-xs font-bold transition-all';
+                document.getElementById('prevBtn').classList.remove('hidden');
+                document.getElementById('nextBtn').classList.add('hidden');
+                document.getElementById('submitBtn').classList.remove('hidden');
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const dui = document.getElementById('dui').value;
+            const email = document.getElementById('email').value;
+            const age = document.getElementById('age').value;
+            const civilStatus = document.getElementById('civilStatus').value;
+            const nationality = document.getElementById('nationality').value;
+            const address = document.getElementById('address').value;
+            const profProfile = document.getElementById('profProfile').value;
+            const expCompany = document.getElementById('expCompany').value;
+            const expRole = document.getElementById('expRole').value;
+            const expPeriod = document.getElementById('expPeriod').value;
+            const expResponsibilities = document.getElementById('expResponsibilities').value;
+            const eduUni = document.getElementById('eduUni').value;
+            const eduUniPeriod = document.getElementById('eduUniPeriod').value;
+            const eduSchool = document.getElementById('eduSchool').value;
+            const eduSchoolPeriod = document.getElementById('eduSchoolPeriod').value;
+
+            // Gather checkboxes
+            const skillsCheckboxes = document.querySelectorAll('#skillsSelector input[type="checkbox"]:checked');
+            const skillsList = Array.from(skillsCheckboxes).map(cb => cb.value);
+
+            const toolsCheckboxes = document.querySelectorAll('#toolsSelector input[type="checkbox"]:checked');
+            const toolsList = Array.from(toolsCheckboxes).map(cb => cb.value);
+
+            // Split responsibilities into bullets
+            const respLines = expResponsibilities.split('\n').filter(line => line.trim() !== '');
+            const respListHTML = respLines.map(line => `<li class="flex items-start gap-2 text-xs text-slate-600"><span class="text-brand-500 font-extrabold">•</span> <span>${line}</span></li>`).join('');
+
+            const skillsListHTML = skillsList.map(skill => `<li class="flex items-start gap-2 text-[11px] text-slate-700 font-medium"><span class="text-brand-500 font-bold">•</span> <span>${skill}</span></li>`).join('');
+            const toolsListHTML = toolsList.map(tool => `<li class="flex items-start gap-2 text-[11px] text-slate-700 font-medium"><span class="text-brand-500 font-bold">•</span> <span>${tool}</span></li>`).join('');
+
+            // Render High Fidelity visual resume matching Allison's layout
+            const generatedResumeHTML = `
+                <div class="animate-fade-in-up space-y-6">
+                    
+                    <!-- Alert success notification -->
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center shadow-inner">
+                        <div class="w-12 h-12 rounded-full bg-brand-500 text-white flex items-center justify-center mx-auto text-xl mb-3 shadow-md">
+                            <i class="fas fa-check-circle text-accent-300"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-xl text-emerald-950 mb-1">¡Postulación Recibida Exitosamente!</h4>
+                        <p class="text-xs text-emerald-700 leading-relaxed max-w-lg mx-auto">
+                            Tu ficha de currículum ha sido digitalizada y cargada al sistema de Recursos Humanos de Grupo Calleja para la plaza de Gerente de Compras. A continuación puedes ver y descargar tu postulación.
+                        </p>
+                        <div class="mt-4 flex justify-center gap-3">
+                            <button onclick="window.print()" class="px-5 py-2.5 bg-brand-900 hover:bg-brand-800 text-white font-bold rounded-xl text-xs shadow-md transition-colors flex items-center gap-2">
+                                <i class="fas fa-print text-accent-400"></i> Imprimir Currículum
+                            </button>
+                            <button onclick="closeApplicationModal()" class="px-5 py-2.5 border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold rounded-xl text-xs transition-colors">
+                                Volver a la Convocatoria
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- The High Fidelity CV Container (Mimicking the image) -->
+                    <div class="bg-[#f2f6f3] rounded-3xl p-8 border border-slate-200 shadow-xl max-w-3xl mx-auto text-slate-800 font-sans" id="printableResumeArea">
+                        
+                        <!-- CV Top Header -->
+                        <div class="text-center pb-6 border-b border-slate-300">
+                            <h2 class="font-heading font-extrabold text-3xl text-brand-900 tracking-wider uppercase">Gerente de Compras</h2>
+                            <div class="w-24 h-0.5 bg-brand-500 mx-auto my-2"></div>
+                            <h3 class="font-heading font-bold text-xl text-slate-800 mt-1">${name}</h3>
+                            
+                            <!-- Small Meta rows -->
+                            <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mt-4 text-xs text-slate-700 bg-white/70 backdrop-blur-sm p-4 rounded-xl border border-slate-200">
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-map-marker-alt text-brand-600"></i> <span>${address}</span></div>
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-envelope text-brand-600"></i> <span>${email}</span></div>
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-id-card text-brand-600"></i> <span>DUI: ${dui}</span></div>
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-globe text-brand-600"></i> <span>Nacionalidad: ${nationality}</span></div>
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-heart text-brand-600"></i> <span>Estado civil: ${civilStatus}</span></div>
+                                <div class="flex items-center justify-center gap-2"><i class="fas fa-calendar-alt text-brand-600"></i> <span>Edad: ${age} años</span></div>
+                            </div>
+                        </div>
+
+                        <!-- CV Body -->
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 mt-6">
+                            
+                            <!-- Left Column (8/12) -->
+                            <div class="md:col-span-8 space-y-6">
+                                
+                                <!-- Perfil Profesional -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-brand-900 uppercase tracking-wide border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-user-circle text-brand-600 text-base"></i> Perfil Profesional
+                                    </h4>
+                                    <p class="text-xs text-slate-600 leading-relaxed text-justify">
+                                        ${profProfile}
+                                    </p>
+                                </div>
+
+                                <!-- Experiencia Profesional -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-brand-900 uppercase tracking-wide border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-briefcase text-brand-600 text-base"></i> Experiencia Profesional
+                                    </h4>
+                                    <div class="space-y-4">
+                                        <div>
+                                            <div class="flex justify-between items-start">
+                                                <h5 class="font-bold text-slate-800 text-xs">${expCompany}</h5>
+                                                <span class="text-[10px] text-slate-500 font-bold">${expPeriod}</span>
+                                            </div>
+                                            <p class="text-[11px] text-slate-500 font-semibold italic mt-0.5">${expRole}</p>
+                                            <ul class="space-y-1.5 mt-2 pl-2">
+                                                ${respListHTML}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Formación Académica -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-sm text-brand-900 uppercase tracking-wide border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-graduation-cap text-brand-600 text-base"></i> Formación Académica
+                                    </h4>
+                                    <div class="space-y-3">
+                                        <div class="relative pl-4 border-l-2 border-brand-200">
+                                            <div class="flex justify-between items-start">
+                                                <h5 class="font-bold text-slate-800 text-xs">${eduUni}</h5>
+                                                <span class="text-[10px] text-slate-500 font-bold">${eduUniPeriod}</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-500 mt-0.5">Educación Superior / Licenciatura</p>
+                                        </div>
+                                        <div class="relative pl-4 border-l-2 border-brand-200">
+                                            <div class="flex justify-between items-start">
+                                                <h5 class="font-bold text-slate-800 text-xs">${eduSchool}</h5>
+                                                <span class="text-[10px] text-slate-500 font-bold">${eduSchoolPeriod}</span>
+                                            </div>
+                                            <p class="text-[10px] text-slate-500 mt-0.5">Educación Media / Bachillerato</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <!-- Right Column (4/12) -->
+                            <div class="md:col-span-4 space-y-6 md:border-l md:border-slate-300 md:pl-6">
+                                
+                                <!-- Habilidades -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-xs text-brand-900 uppercase tracking-wider border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-star text-brand-600"></i> Habilidades
+                                    </h4>
+                                    <ul class="space-y-1.5">
+                                        ${skillsListHTML}
+                                    </ul>
+                                </div>
+
+                                <!-- Herramientas -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-xs text-brand-900 uppercase tracking-wider border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-laptop text-brand-600"></i> Herramientas
+                                    </h4>
+                                    <ul class="space-y-1.5">
+                                        ${toolsListHTML}
+                                    </ul>
+                                </div>
+
+                                <!-- Idiomas -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-xs text-brand-900 uppercase tracking-wider border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-language text-brand-600"></i> Idiomas
+                                    </h4>
+                                    <ul class="space-y-1 text-xs text-slate-700 font-medium">
+                                        <li><strong class="text-slate-800">• Español:</strong> Nativo</li>
+                                        <li><strong class="text-slate-800">• Inglés:</strong> Avanzado</li>
+                                    </ul>
+                                </div>
+
+                                <!-- Intereses -->
+                                <div>
+                                    <h4 class="font-heading font-bold text-xs text-brand-900 uppercase tracking-wider border-b border-slate-300 pb-2 mb-3 flex items-center gap-2">
+                                        <i class="fas fa-heart text-brand-600"></i> Intereses
+                                    </h4>
+                                    <ul class="space-y-1 text-xs text-slate-600 font-light">
+                                        <li>• Desarrollo profesional</li>
+                                        <li>• Gestión de compras</li>
+                                        <li>• Innovación comercial</li>
+                                    </ul>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('modalMainContent').innerHTML = generatedResumeHTML;
+        }
+    </script>
+</body>
+
+</html>
